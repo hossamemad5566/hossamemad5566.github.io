@@ -21,7 +21,7 @@ I work on automotive telematics, cellular IoT trackers, industrial gateways and 
     <td align="center"><b>~200</b><br><sub>field units diagnosed for the redesign</sub></td>
     <td align="center"><b>3× CAN</b><br><sub>automotive telematics ECU, hardware lead</sub></td>
     <td align="center"><b>4-layer</b><br><sub>impedance-controlled PCB designs</sub></td>
-    <td align="center"><b>7</b><br><sub>boards designed end-to-end</sub></td>
+    <td align="center"><b>8</b><br><sub>boards designed end-to-end</sub></td>
   </tr>
 </table>
 
