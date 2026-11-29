@@ -73,7 +73,7 @@ s+=proj('Industrial IoT Controller &amp; Hardware Development Platform',[
 'Performed PCB fabrication review, assembly, firmware flashing, hardware bring-up, debugging, and system validation.'])
 s.append(Spacer(1,2))
 s.append(Paragraph('<b>Freelance Hardware Designer</b> <i>Oct 2026 – Present</i>',P))
-s.append(Paragraph('<i>Remote — client projects</i>',B))
+s.append(Paragraph('<i>Remote — client and partnership projects</i>',B))
 s+=proj('Delivery Secure Box (VAULTIQ) — Smart Parcel Locker Controller',[
 'Designed a 4-layer, 100 × 76 mm ESP32-S3 controller in KiCad 10 that photographs every delivery over a 24-pin DVP camera (OV2640/OV3660/OV5640), reports over ENC28J60 10BASE-T Ethernet or Wi-Fi, and drives a 12 V solenoid lock.',
 'Built a protected 12 V input (TVS, reverse-polarity, PTC) and a 12 → 5 → 3.3 V power tree (TPS54360, SY8089A) with dedicated low-noise SGM2036 camera LDOs; validated the camera circuit pin-by-pin against Seeed\'s XIAO ESP32S3 reference.',
@@ -81,7 +81,7 @@ s+=proj('Delivery Secure Box (VAULTIQ) — Smart Parcel Locker Controller',[
 'Added industrial I/O (PCA9554 keypad/LED expander, opto-isolated proximity input, flyback-protected relay driver); pre-fab review caught a core-voltage error, an LDO sourcing error and an antenna-keepout gap.'])
 s+=proj('ESP32-C6 + W5500 Ethernet Node — Client Board Design',[
 'Architected an ESP32-C6 node with W5500 hardwired TCP/IP Ethernet, native USB-C, JST I²C and a protected dual 5 V input; wrote design notes and review checklists, released the KiCad schematic and BOM; layout in progress.'])
-s+=proj('ESP32 7-Relay Climate Controller — 230 VAC Board with RS485 &amp; Front Panel',[
+s+=proj('ESP32 7-Relay Climate Controller — Partnership Product (Hardware Owner)',[
 '2-layer ESP32 board on 230 VAC (HLK-20M05) switching seven 10 A relays, with NTC sensing, protected RS485 and a breakaway OLED panel; wrote fab-specific KiCad mains-safety and DRC rules and sourced the 117-part BOM locally.'])
 s.append(Spacer(1,2))
 s.append(Paragraph('<b>Embedded Systems Engineer</b> <i>Jan 2024 – Feb 2024</i>',P))

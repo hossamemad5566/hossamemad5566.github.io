@@ -17,7 +17,7 @@ export const metrics = [
   { value: '~200', label: 'field units diagnosed for the V2 redesign' },
   { value: '3× CAN', label: 'automotive telematics ECU, hardware lead' },
   { value: '4-layer', label: 'impedance-controlled PCB designs' },
-  { value: '7', label: 'boards designed end-to-end' },
+  { value: '8', label: 'boards designed end-to-end' },
 ];
 
 export const certifications = [
