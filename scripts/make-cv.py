@@ -80,8 +80,9 @@ s+=proj('Delivery Secure Box (VAULTIQ) — Smart Parcel Locker Controller',[
 'Specified the JLC04161H-3313 controlled-impedance stack-up, sized 100 Ω Ethernet pairs with a 2D field solver, and wrote a custom DRC rule set (diff-pair geometry/skew, camera clock isolation, bus length/via limits, rail widths).',
 'Added industrial I/O (PCA9554 keypad/LED expander, opto-isolated proximity input, flyback-protected relay driver); pre-fab review caught a core-voltage error, an LDO sourcing error and an antenna-keepout gap.'])
 s+=proj('ESP32-C6 + W5500 Ethernet Node — Client Board Design',[
-'Architected an ESP32-C6-WROOM-1 node with W5500 hardwired TCP/IP Ethernet on IO_MUX SPI, native USB-C, JST I²C and a protected dual 5 V input (fuse, TVS, ORing, 3.3 V LDO), all connectors on one edge.',
-'Wrote design notes and review checklists (strapping pins, antenna keep-out, 100 Ω / 90 Ω pairs); released the hierarchical KiCad schematic and BOM; PCB layout in progress.'])
+'Architected an ESP32-C6 node with W5500 hardwired TCP/IP Ethernet, native USB-C, JST I²C and a protected dual 5 V input; wrote design notes and review checklists, released the KiCad schematic and BOM; layout in progress.'])
+s+=proj('ESP32 7-Relay Climate Controller — 230 VAC Board with RS485 &amp; Front Panel',[
+'2-layer ESP32 board on 230 VAC (HLK-20M05) switching seven 10 A relays, with NTC sensing, protected RS485 and a breakaway OLED panel; wrote fab-specific KiCad mains-safety and DRC rules and sourced the 117-part BOM locally.'])
 s.append(Spacer(1,2))
 s.append(Paragraph('<b>Embedded Systems Engineer</b> <i>Jan 2024 – Feb 2024</i>',P))
 s.append(Paragraph('<i>Noziqs Medical — Nasr City (Short-term contract engagement)</i>',B))
