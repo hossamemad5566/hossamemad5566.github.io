@@ -220,8 +220,8 @@ export const allProjects: Project[] = [
     summary: 'A 2-layer ESP32 controller that runs from 230 VAC, switches seven 10 A mains loads, reads an NTC sensor, talks RS485 and carries a breakaway OLED + 5-way joystick front panel — designed end-to-end in KiCad for local fabrication and a fully local BOM.',
     tags: ['ESP32', 'Mains / 230 VAC', 'Relays', 'RS485', 'KiCad', 'DFM', 'End-to-end'],
     href: p('climate-control'),
-    image: '/images/projects/climate-control/render-3d.webp',
-    images: ['/images/projects/climate-control/render-3d.webp', '/images/projects/climate-control/diagram.svg'],
+    image: '/images/projects/climate-control/hero.png',
+    images: ['/images/projects/climate-control/hero.png', '/images/projects/climate-control/render-3d.webp', '/images/projects/climate-control/diagram.svg'],
     specs: [
       { label: 'MCU', value: 'ESP32-WROOM-32 (Wi-Fi + BLE)' },
       { label: 'Power', value: '230 VAC → fuse → HLK-20M05 (5 V / 4 A) → AMS1117 (3.3 V)' },
