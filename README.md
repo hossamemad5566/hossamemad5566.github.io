@@ -20,7 +20,7 @@ I work on EV charging and power electronics, automotive telematics, cellular IoT
     <td align="center"><b>22 kW</b><br><sub>three-phase EV AC charger, power + logic boards</sub></td>
     <td align="center"><b>120+</b><br><sub>tracker units moved to production V2</sub></td>
     <td align="center"><b>3× CAN</b><br><sub>automotive telematics ECU, hardware lead</sub></td>
-    <td align="center"><b>4-layer</b><br><sub>impedance-controlled PCB designs</sub></td>
+    <td align="center"><b>Multi-layer</b><br><sub>impedance-controlled PCB designs</sub></td>
     <td align="center"><b>10+</b><br><sub>boards designed end-to-end</sub></td>
   </tr>
 </table>
@@ -32,7 +32,7 @@ I work on EV charging and power electronics, automotive telematics, cellular IoT
 | Project | What I did | Key tech |
 |---|---|---|
 | [**22 kW EV AC Charger**](https://hossamemad5566.github.io/projects/ev-ac-charger) | Hardware of a three-phase Mode 3 charging station: mains power board + stacked logic board, released for manufacture | 400 VAC / 32 A · IEC 61851-1 · IEC 60664-1 isolation · KiCad DRC + Python creepage checks |
-| [**SEIFence Gen2 — IoT Tracker**](https://hossamemad5566.github.io/projects/seifence) | Diagnosed V1 field failures, designed Hardware V2, moved 120+ units to production | 4-layer PCB · GNSS · GSM · RF antenna fix |
+| [**SEIFence Gen2 — IoT Tracker**](https://hossamemad5566.github.io/projects/seifence) | Diagnosed V1 field failures, designed Hardware V2, moved 120+ units to production | Multi-layer PCB · GNSS · GSM · RF antenna fix |
 | [**ForWheelz — Automotive Telematics ECU**](https://hossamemad5566.github.io/projects/forwheelz) | Hardware lead: architecture → layout → manufacturing package | STM32 · 3× CAN (HS/SWCAN) · USB · GSM RF · EMI |
 | [**SEITech Box — Industrial IoT Gateway**](https://hossamemad5566.github.io/projects/seitech-box) | Reverse-engineered and redesigned the gateway | ESP32-S3 · 4G/GPS · RS232/RS485 · KiCad |
 | [**3-Cell BMS & Backup Power Module**](https://hossamemad5566.github.io/projects/seitech-bms) | Power path + BMS design, hand assembly, validation | 3S Li-ion · DC-DC · protection |

@@ -24,10 +24,10 @@ s+= [Paragraph('HOSSAM EMAD MOHAMED OSMAN',name),Paragraph('<i>Hardware Engineer
  Paragraph('Giza, Egypt | hossam.emad.5566@gmail.com | +20 101 589 1738',cen),
  Paragraph('LinkedIn: linkedin.com/in/hossamemad5566 | Portfolio: hossamemad5566.github.io',cen)]
 s+=sec('PROFESSIONAL SUMMARY')
-s.append(Paragraph('Hardware Engineer with 3 years of hands-on experience in hardware design, PCB layout, firmware development, and production support. Proven ability to independently identify field issues, propose solutions, and deliver improved hardware and firmware revisions end-to-end. Experienced in power electronics and EV charging (22 kW three-phase AC, IEC 60664-1 isolation), RF design, automotive and industrial IoT systems, 4-layer high-speed PCB design, EMI mitigation, controlled impedance routing, BMS, and RTOS-based firmware — with full product lifecycle ownership from concept through manufacturing and deployment.',B))
+s.append(Paragraph('Hardware Engineer with 3 years of hands-on experience in hardware design, PCB layout, firmware development, and production support. Proven ability to independently identify field issues, propose solutions, and deliver improved hardware and firmware revisions end-to-end. Experienced in power electronics and EV charging (22 kW three-phase AC, IEC 60664-1 isolation), RF design, automotive and industrial IoT systems, multi-layer high-speed PCB design, EMI mitigation, controlled impedance routing, BMS, and RTOS-based firmware — with full product lifecycle ownership from concept through manufacturing and deployment.',B))
 s+=sec('TECHNICAL SKILLS')
 for k,v in [('Firmware &amp; Software','Embedded C (production-grade), Python (prototyping &amp; validation), RTOS (FreeRTOS), SMS/MQTT/HTTP, GPS data processing, FOTA, Geofencing algorithms, Embedded debugging, Root-cause analysis'),
-('Hardware &amp; PCB','Multi-layer PCB design (up to 4 layers), Mains PCB design &amp; insulation coordination (IEC 60664-1, EN IEC 61851-1 EV charging), Stackup planning &amp; controlled impedance routing (USB, CAN, RF, Ethernet), High-speed design, EMI mitigation (ground stitching, return path optimization), RF subsystem design (antenna placement &amp; impedance matching), Power electronics, Battery Management Systems (BMS — 3-cell), Board bring-up, soldering &amp; field debugging, Full manufacturing file preparation (Gerber, BOM, CPL), Fab coordination (JLCPCB)'),
+('Hardware &amp; PCB','Multi-layer PCB design, Mains PCB design &amp; insulation coordination (IEC 60664-1, EN IEC 61851-1 EV charging), Stackup planning &amp; controlled impedance routing (USB, CAN, RF, Ethernet), High-speed design, EMI mitigation (ground stitching, return path optimization), RF subsystem design (antenna placement &amp; impedance matching), Power electronics, Battery Management Systems (BMS — 3-cell), Board bring-up, soldering &amp; field debugging, Full manufacturing file preparation (Gerber, BOM, CPL), Fab coordination (JLCPCB)'),
 ('Protocols &amp; Interfaces','CAN (High-Speed, SWCAN, scanning), USB, UART/SPI/I2C, RS232/RS485, Ethernet (W5500, ENC28J60), Camera DVP, Wi-Fi/BLE, 4G (SIMCom), ADC/GPIO'),
 ('System &amp; Product Engineering','Full product lifecycle ownership (concept → design → manufacturing → deployment), Reverse engineering &amp; hardware redesign, Mechanical integration &amp; enclosure selection, Automotive telematics &amp; Industrial IoT gateways'),
 ('Tools','Altium Designer (advanced schematic &amp; layout, actively upskilling), EAGLE, EasyEDA Pro, KiCad, Autodesk Fusion 360, LTspice, MATLAB/Simulink, JLCPCB manufacturing')]:
@@ -38,14 +38,14 @@ s.append(Paragraph('<b>Hardware Engineer</b> <i>Feb 2026 – Present</i>',B))
 s.append(Paragraph('<b>Embedded Systems Engineer</b> <i>Jul 2024 – Feb 2026</i>',B))
 s+=proj('SEIFence — IoT Tracking &amp; Control Device (Hardware &amp; Firmware Version 2)',[
 'Identified hardware, mechanical, and firmware issues in Version 1 during early field deployment across ~200 units.',
-'Independently proposed, designed, and developed a complete improved Hardware Version 2 (4-layer PCB), reducing costs and enhancing reliability.',
+'Independently proposed, designed, and developed a complete improved Hardware Version 2 (multi-layer PCB), reducing costs and enhancing reliability.',
 'Designed and implemented full RTOS-based production firmware in C: SMS/MQTT/HTTP, GPS processing, FOTA, and geofencing algorithm.',
 'Built the firmware stack twice — an initial Python-based version for functional validation, followed by an optimized, production-grade version in C.',
 'Resolved GPS antenna stability issues with post-fab PCB fixes (drilled holes + through-hole pads); successfully transitioned 120+ units to production Version 2.',
 'Provided ongoing aftersales hardware maintenance and debugging for all fielded units.'])
 s+=proj('ForWheelz — Automotive Telematics Device',[
 'Led full hardware development lifecycle for STM32-based automotive telematics ECU with 3 CAN interfaces, USB, RF, and power management.',
-'Designed 2-board stacked 4-layer impedance-controlled PCB with integrated RF subsystem (GSM antenna, matching network, RF routing constraints).',
+'Designed 2-board stacked multi-layer impedance-controlled PCB with integrated RF subsystem (GSM antenna, matching network, RF routing constraints).',
 'Applied EMI mitigation techniques including ground stitching and return path optimization for automotive signal integrity.',
 'Managed compact enclosure integration under automotive constraints and coordinated full manufacturing package and supplier communication.',
 'Supported system validation and field optimization through deployment.'])
@@ -75,10 +75,10 @@ s.append(Spacer(1,2))
 s.append(Paragraph('<b>Freelance Hardware Designer</b> <i>Oct 2026 – Present</i>',P))
 s.append(Paragraph('<i>Remote — client and partnership projects</i>',B))
 s+=proj('22 kW EV AC Charger — Three-Phase Mode 3 Charging Station Hardware',[
-'Designed the hardware of a 22 kW three-phase AC EV charger (400 V, 32 A/phase, Type 2) for CE under EN IEC 61851-1: a 2 oz mains power board (4-pole relay with weld detection, three-phase metering, 6 mA DC residual-current trip) and a 4-layer Wi-Fi/BLE logic board (Control/Proximity Pilot, isolated RS485).',
+'Designed the hardware of a 22 kW three-phase AC EV charger (400 V, 32 A/phase, Type 2) for CE under EN IEC 61851-1: a 2 oz mains power board (4-pole relay with weld detection, three-phase metering, 6 mA DC residual-current trip) and a multi-layer Wi-Fi/BLE logic board (Control/Proximity Pilot, isolated RS485).',
 'Applied IEC 60664-1 reinforced isolation (OVC III, PD3; 8.0 mm creepage, routed slots) as custom KiCad DRC rules plus Python/Shapely creepage checks; released Gerbers, 3-phase/1-phase BOM/CPL and CE file inputs.'])
 s+=proj('Delivery Secure Box (VAULTIQ) — Smart Parcel Locker Controller',[
-'Designed a 4-layer, 100 × 76 mm ESP32-S3 controller in KiCad 10 that photographs every delivery over a 24-pin DVP camera (OV2640/OV3660/OV5640), reports over ENC28J60 10BASE-T Ethernet or Wi-Fi, and drives a 12 V solenoid lock.',
+'Designed a multi-layer, 100 × 76 mm ESP32-S3 controller in KiCad 10 that photographs every delivery over a 24-pin DVP camera (OV2640/OV3660/OV5640), reports over ENC28J60 10BASE-T Ethernet or Wi-Fi, and drives a 12 V solenoid lock.',
 'Built a protected 12 V input (TVS, reverse-polarity, PTC) and a 12 → 5 → 3.3 V power tree (TPS54360, SY8089A) with dedicated low-noise SGM2036 camera LDOs; validated the camera circuit pin-by-pin against Seeed\'s XIAO ESP32S3 reference.',
 'Specified the JLC04161H-3313 controlled-impedance stack-up, sized 100 Ω Ethernet pairs with a 2D field solver, and wrote a custom DRC rule set (diff-pair geometry/skew, camera clock isolation, bus length/via limits, rail widths).',
 'Added industrial I/O (PCA9554 keypad/LED expander, opto-isolated proximity input, flyback-protected relay driver); pre-fab review caught a core-voltage error, an LDO sourcing error and an antenna-keepout gap.'])
