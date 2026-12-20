@@ -58,11 +58,11 @@ export const experience = (lang: Lang) => (lang === 'ar' ? expAr : expEn);
 export const education = (lang: Lang) => (lang === 'ar' ? eduAr : eduEn);
 
 export const metricsAr = [
+  { value: '22 kW', label: 'شاحن سيارات كهربائية AC ثلاثي الطور، لوحة قدرة ولوحة تحكم' },
   { value: '120+', label: 'وحدة تتبع انتقلت إلى الإنتاج بالإصدار الثاني' },
-  { value: '~200', label: 'وحدة ميدانية جرى تشخيصها لإعادة التصميم' },
   { value: '3× CAN', label: 'وحدة تليماتكس للسيارات بقيادتي لتصميم الهاردوير' },
   { value: '4', label: 'طبقات في تصميمات PCB بمعاوقة متحكَّم بها' },
-  { value: '8', label: 'لوحات صمّمتها من البداية حتى النهاية' },
+  { value: '10+', label: 'لوحات صمّمتها من البداية حتى النهاية' },
 ];
 
 export const labAr = [

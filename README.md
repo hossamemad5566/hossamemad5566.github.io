@@ -1,5 +1,5 @@
 <h1 align="center">Hossam Emad</h1>
-<h3 align="center">Hardware & Embedded Software Engineer · PCB Design · Firmware · Automotive & Industrial IoT</h3>
+<h3 align="center">Hardware & Embedded Software Engineer · Power Electronics · PCB Design · Firmware · EV Charging, Automotive & Industrial IoT</h3>
 
 <p align="center">
   <a href="https://hossamemad5566.github.io"><img src="https://img.shields.io/badge/Portfolio-hossamemad5566.github.io-0ea5e9?style=for-the-badge&logo=astro&logoColor=white" alt="Portfolio"></a>
@@ -11,17 +11,17 @@
 ---
 
 I design electronics **end-to-end**: from architecture and schematic, through multi-layer, impedance-controlled PCB layout, to the **firmware that runs on the board** and the field support after it ships.
-I work on automotive telematics, cellular IoT trackers, industrial gateways and battery/power systems.
+I work on EV charging and power electronics, automotive telematics, cellular IoT trackers, industrial gateways and battery/power systems.
 
 📍 Giza, Egypt  ·  🏭 Hardware Engineer at SEITech Solutions (T&S Group)  ·  🎓 B.Sc. Electronics & Control Eng. + NTI Automotive Embedded Systems Diploma
 
 <table>
   <tr>
+    <td align="center"><b>22 kW</b><br><sub>three-phase EV AC charger, power + logic boards</sub></td>
     <td align="center"><b>120+</b><br><sub>tracker units moved to production V2</sub></td>
-    <td align="center"><b>~200</b><br><sub>field units diagnosed for the redesign</sub></td>
     <td align="center"><b>3× CAN</b><br><sub>automotive telematics ECU, hardware lead</sub></td>
     <td align="center"><b>4-layer</b><br><sub>impedance-controlled PCB designs</sub></td>
-    <td align="center"><b>8</b><br><sub>boards designed end-to-end</sub></td>
+    <td align="center"><b>10+</b><br><sub>boards designed end-to-end</sub></td>
   </tr>
 </table>
 

@@ -13,11 +13,11 @@ export const contact = {
 };
 
 export const metrics = [
+  { value: '22 kW', label: 'three-phase EV AC charger, mains power + logic boards' },
   { value: '120+', label: 'tracker units moved to production V2' },
-  { value: '~200', label: 'field units diagnosed for the V2 redesign' },
   { value: '3× CAN', label: 'automotive telematics ECU, hardware lead' },
   { value: '4-layer', label: 'impedance-controlled PCB designs' },
-  { value: '8', label: 'boards designed end-to-end' },
+  { value: '10+', label: 'boards designed end-to-end' },
 ];
 
 export const certifications = [
