@@ -10,13 +10,13 @@ d='/usr/share/fonts/truetype/crosextra/'
 for n,f in [('C','Carlito-Regular'),('C-B','Carlito-Bold'),('C-I','Carlito-Italic'),('C-BI','Carlito-BoldItalic')]:
     pdfmetrics.registerFont(TTFont(n,d+f+'.ttf'))
 addMapping('C',0,0,'C');addMapping('C',1,0,'C-B');addMapping('C',0,1,'C-I');addMapping('C',1,1,'C-BI')
-B=ParagraphStyle('b',fontName='C',fontSize=9.2,leading=11.1)
+B=ParagraphStyle('b',fontName='C',fontSize=9.1,leading=10.6)
 name=ParagraphStyle('n',fontName='C-B',fontSize=18,leading=22,alignment=1)
 cen=ParagraphStyle('c',parent=B,alignment=1)
-H=ParagraphStyle('h',fontName='C-B',fontSize=11.5,leading=13.5,spaceBefore=4)
-P=ParagraphStyle('p',parent=B,spaceBefore=3)
+H=ParagraphStyle('h',fontName='C-B',fontSize=11.5,leading=13,spaceBefore=3)
+P=ParagraphStyle('p',parent=B,spaceBefore=2.4)
 sm=ParagraphStyle('s',parent=B,spaceBefore=2)
-def sec(t): return [Paragraph(t,H),HRFlowable(width='100%',thickness=0.8,color=colors.black,spaceBefore=1,spaceAfter=3)]
+def sec(t): return [Paragraph(t,H),HRFlowable(width='100%',thickness=0.8,color=colors.black,spaceBefore=1,spaceAfter=2)]
 def bl(items): return ListFlowable([ListItem(Paragraph(i,B),leftIndent=10,value='•') for i in items],bulletType='bullet',start='•',leftIndent=10,bulletFontSize=7,spaceBefore=1)
 def proj(t,items): return [Paragraph(f'<b>{t}</b>',P),bl(items)]
 s=[]
@@ -27,7 +27,7 @@ s+=sec('PROFESSIONAL SUMMARY')
 s.append(Paragraph('Hardware Engineer with 2+ years of hands-on experience in hardware design, PCB layout, firmware development, and production support. Proven ability to independently identify field issues, propose solutions, and deliver improved hardware and firmware revisions end-to-end. Experienced in automotive and industrial IoT systems, 4-layer high-speed PCB design, EMI mitigation, controlled impedance routing, BMS, and RTOS-based firmware — with full product lifecycle ownership from concept through manufacturing and deployment.',B))
 s+=sec('TECHNICAL SKILLS')
 for k,v in [('Firmware &amp; Software','Embedded C (production-grade), Python (prototyping &amp; validation), RTOS (FreeRTOS), SMS/MQTT/HTTP, GPS data processing, FOTA, Geofencing algorithms, Embedded debugging, Root-cause analysis'),
-('Hardware &amp; PCB','Multi-layer PCB design (up to 4 layers), Stackup planning &amp; controlled impedance routing (USB, CAN, RF, Ethernet), High-speed design, EMI mitigation (ground stitching, return path optimization), RF subsystem design (antenna placement &amp; impedance matching), Power electronics, Battery Management Systems (BMS — 3-cell), Board bring-up, soldering &amp; field debugging, Full manufacturing file preparation (Gerber, BOM, CPL), Fab coordination (JLCPCB)'),
+('Hardware &amp; PCB','Multi-layer PCB design (up to 4 layers), Mains PCB design &amp; insulation coordination (IEC 60664-1, EN IEC 61851-1 EV charging), Stackup planning &amp; controlled impedance routing (USB, CAN, RF, Ethernet), High-speed design, EMI mitigation (ground stitching, return path optimization), RF subsystem design (antenna placement &amp; impedance matching), Power electronics, Battery Management Systems (BMS — 3-cell), Board bring-up, soldering &amp; field debugging, Full manufacturing file preparation (Gerber, BOM, CPL), Fab coordination (JLCPCB)'),
 ('Protocols &amp; Interfaces','CAN (High-Speed, SWCAN, scanning), USB, UART/SPI/I2C, RS232/RS485, Ethernet (W5500, ENC28J60), Camera DVP, Wi-Fi/BLE, 4G (SIMCom), ADC/GPIO'),
 ('System &amp; Product Engineering','Full product lifecycle ownership (concept → design → manufacturing → deployment), Reverse engineering &amp; hardware redesign, Mechanical integration &amp; enclosure selection, Automotive telematics &amp; Industrial IoT gateways'),
 ('Tools','Altium Designer (advanced schematic &amp; layout, actively upskilling), EAGLE, EasyEDA Pro, KiCad, Autodesk Fusion 360, LTspice, MATLAB/Simulink, JLCPCB manufacturing')]:
@@ -74,6 +74,9 @@ s+=proj('Industrial IoT Controller &amp; Hardware Development Platform',[
 s.append(Spacer(1,2))
 s.append(Paragraph('<b>Freelance Hardware Designer</b> <i>Oct 2026 – Present</i>',P))
 s.append(Paragraph('<i>Remote — client and partnership projects</i>',B))
+s+=proj('22 kW EV AC Charger — Three-Phase Mode 3 Charging Station Hardware',[
+'Designed the hardware of a 22 kW three-phase AC EV charger (400 V, 32 A/phase, Type 2) for CE under EN IEC 61851-1: a 2 oz mains power board (4-pole relay with weld detection, three-phase metering, 6 mA DC residual-current trip) and a 4-layer Wi-Fi/BLE logic board (Control/Proximity Pilot, isolated RS485).',
+'Applied IEC 60664-1 reinforced isolation (OVC III, PD3; 8.0 mm creepage, routed slots) as custom KiCad DRC rules plus Python/Shapely creepage checks; released Gerbers, 3-phase/1-phase BOM/CPL and CE file inputs.'])
 s+=proj('Delivery Secure Box (VAULTIQ) — Smart Parcel Locker Controller',[
 'Designed a 4-layer, 100 × 76 mm ESP32-S3 controller in KiCad 10 that photographs every delivery over a 24-pin DVP camera (OV2640/OV3660/OV5640), reports over ENC28J60 10BASE-T Ethernet or Wi-Fi, and drives a 12 V solenoid lock.',
 'Built a protected 12 V input (TVS, reverse-polarity, PTC) and a 12 → 5 → 3.3 V power tree (TPS54360, SY8089A) with dedicated low-noise SGM2036 camera LDOs; validated the camera circuit pin-by-pin against Seeed\'s XIAO ESP32S3 reference.',
@@ -101,5 +104,5 @@ for t,dsc in [('High-Speed Board Design — System on Module (EsteemPCB) — Ude
     if dsc: s.append(Paragraph(dsc,B))
 s+=sec('LANGUAGES')
 s.append(Paragraph('English — Professional Proficiency',B))
-doc=SimpleDocTemplate('public/Hossam_Emad_Mohamed_Osman.pdf',pagesize=letter,leftMargin=44,rightMargin=44,topMargin=28,bottomMargin=22,title='Hossam Emad Mohamed Osman — CV',author='Hossam Emad Mohamed Osman')
+doc=SimpleDocTemplate('public/Hossam_Emad_Mohamed_Osman.pdf',pagesize=letter,leftMargin=44,rightMargin=44,topMargin=24,bottomMargin=18,title='Hossam Emad Mohamed Osman — CV',author='Hossam Emad Mohamed Osman')
 doc.build(s)

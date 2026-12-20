@@ -26,6 +26,42 @@ const p = (slug: string) => `/projects/${slug}`;
 
 export const allProjects: Project[] = [
   {
+    slug: 'ev-ac-charger',
+    title: '22 kW EV AC Charger — Three-Phase Mode 3 Charging Station Hardware',
+    category: 'E-mobility · Power electronics · Hardware design',
+    chip: '22 kW · 3-phase AC',
+    summary: 'Complete hardware of a 22 kW three-phase AC charger for electric vehicles (Mode 3, Type 2 socket): a 2-layer, 2 oz mains power board with switching, metering and residual-current protection, and a stacked 4-layer Wi-Fi/BLE logic board — designed for the CE mark under EN IEC 61851-1, with reinforced isolation checked by custom rules and scripts.',
+    tags: ['EV charging', 'Mains / 400 VAC', 'IEC 61851-1', 'Insulation coordination', 'KiCad', 'Python', 'End-to-end'],
+    href: p('ev-ac-charger'),
+    image: '/images/projects/ev-ac-charger/hero.png',
+    images: [
+      '/images/projects/ev-ac-charger/hero.png',
+      '/images/projects/ev-ac-charger/diagram.svg',
+      '/images/projects/ev-ac-charger/power-board-3d.webp',
+      '/images/projects/ev-ac-charger/power-board-top.webp',
+      '/images/projects/ev-ac-charger/power-board-bottom.webp',
+      '/images/projects/ev-ac-charger/logic-board-3d.webp',
+      '/images/projects/ev-ac-charger/logic-board-top.webp',
+    ],
+    specs: [
+      { label: 'Rating', value: '22 kW: 3 × 400 VAC, 32 A per phase · 7.4 kW single-phase build from the same boards' },
+      { label: 'Standard', value: 'Mode 3, Type 2 socket outlet with lock · EN IEC 61851-1 (CE)' },
+      { label: 'Isolation', value: 'IEC 60664-1, OVC III, PD3 · 5.5 mm clearance / 8.0 mm creepage mains-to-SELV · routed isolation slots' },
+      { label: 'Power board', value: '2-layer, 2 oz, 212 × 220 mm · 4-pole relay with weld detection · 3-phase energy meter · DC residual-current detection · isolated supplies' },
+      { label: 'Logic board', value: '4-layer, 70 × 50 mm · Wi-Fi/BLE MCU · Control Pilot (±12 V PWM) · Proximity Pilot · isolated RS485 · RTC · lock driver' },
+      { label: 'Tools', value: 'KiCad 10 with custom DRC rules · Python (Shapely) creepage checks · JLCPCB fabrication and assembly' },
+    ],
+    role: 'Freelance hardware designer: designed the complete hardware myself, from system architecture and schematics through safety rules, PCB design and the released manufacturing and CE design package.',
+    overview: 'A wall-mounted AC charging station for electric vehicles that delivers 22 kW over three phases (400 V, 32 A per phase), or 7.4 kW single-phase from the same boards with a different BOM. The hardware is split into two stacked boards. The power board carries the full mains path: a 4-pole relay with PWM coil hold and weld detection, a three-phase energy meter with current transformers that runs at mains potential, DC residual-current detection that opens the relay in hardware, the isolated auxiliary supplies, and the socket interface (lock motor, temperature sensing, Control Pilot and Proximity Pilot). The logic board holds a Wi-Fi/BLE microcontroller, the ±12 V 1 kHz Control Pilot generator and read-back, Proximity Pilot sensing for the cable rating, isolated RS485, a real-time clock and a status LED.',
+    challenge: 'Mains at 400 V and 32 A per phase shares the power board with low-voltage circuits that a user can touch, so the design had to meet IEC 60664-1 insulation coordination for overvoltage category III and pollution degree 3: 5.5 mm clearance and 8.0 mm creepage across the reinforced barrier, 6.3 mm creepage between phases, and only certified parts crossing the barrier. KiCad\'s DRC checks straight-line clearance but cannot measure creepage around isolation slots, and two earlier rule sets had blocked routing on the real placement.',
+    outcome: 'I wrote the spacings as net classes and custom KiCad DRC rules, and built Python (Shapely) checks that re-measure creepage around the isolation slots on the real placement, so no rule set is released unless the routing still fits. Placement fixes from those checks closed every short creepage path, and the 32 A path runs as 2 oz copper pours. The design was released as V1 REV0: Gerbers, BOM and pick-and-place files for 3-phase and 1-phase builds, CE technical-file inputs, a firmware interface document, and an interactive board viewer.',
+    lessons: [
+      'On a mains board, write the safety spacings as DRC rules before routing, and check every rule set against the real placement first.',
+      'DRC measures straight lines; creepage follows the surface — a small script on the real geometry catches what DRC misses.',
+      'One layout for 3-phase and 1-phase builds keeps two products on one set of tested copper; only the BOM changes.',
+    ],
+  },
+  {
     slug: 'seifence',
     title: 'SEIFence Gen2 — IoT Field Tracking Device',
     category: 'IoT · Hardware + Firmware',
