@@ -10,7 +10,7 @@
 
 ---
 
-I design electronics **end-to-end**: from architecture and schematic, through multi-layer, impedance-controlled PCB layout, to the **firmware that runs on the board** and the field support after it ships.
+I design electronics **end-to-end**: from architecture and schematic, through multi-layer, impedance-controlled PCB layout, power electronics and RF design, to the **firmware that runs on the board** and the field support after it ships.
 I work on EV charging and power electronics, automotive telematics, cellular IoT trackers, industrial gateways and battery/power systems.
 
 📍 Giza, Egypt  ·  🏭 Hardware Engineer at SEITech Solutions (T&S Group)  ·  🎓 B.Sc. Electronics & Control Eng. + NTI Automotive Embedded Systems Diploma
