@@ -48,7 +48,6 @@ I work on EV charging and power electronics, automotive telematics, cellular IoT
 | [**SEIFence production firmware**](https://hossamemad5566.github.io/projects/seifence) | Python prototype for validation, then production RTOS firmware in C | FreeRTOS · SMS/MQTT/HTTP · GPS parsing · FOTA · geofencing |
 | **SeitechBox gateway firmware** | Cloud connectivity and hardware control for the industrial gateway | ESP32 · MQTT · RS485 · Wi-Fi/4G |
 | **Operating-table firmware** (Noziqs Medical) | Embedded firmware + board-level root-cause analysis | Embedded C · +30% functionality, −20% downtime |
-| **Smart AC Controller** *(in design)* | Occupancy-aware AC control | ESP32 · FreeRTOS · IR via RMT · PIR · MQTT |
 | [**EmbeddedDrivers**](https://github.com/hossamemad5566/EmbeddedDrivers) | Layered (MCAL/HAL) driver library written from scratch | ATmega32 / ATmega328P · DIO · ADC · UART · Timers · EXTI · LCD · Keypad |
 | [**AVR_WORK**](https://github.com/hossamemad5566/AVR_WORK) | Peripheral drivers, test apps, a small RTOS app and a smart-home demo | ATmega32 · SPI master/slave · TWI/I²C · UART · RTOS |
 | [**ARM**](https://github.com/hossamemad5566/ARM) | STM32 FreeRTOS projects, bootloader test, sensor drivers | STM32F103 · FreeRTOS · bootloader · HC-SR04 |

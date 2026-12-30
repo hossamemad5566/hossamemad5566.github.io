@@ -43,10 +43,10 @@ export const lab = [
     tags: ['ESP8266', 'AC isolation', 'KiCad'],
   },
   {
-    title: 'Smart AC Controller',
-    status: 'In design',
-    body: 'ESP32 controller for occupancy-aware air conditioning: PIR occupancy sensing, universal IR control generated with the RMT peripheral, FreeRTOS tasks, and MQTT reporting.',
-    href: '',
-    tags: ['ESP32', 'IR / RMT', 'MQTT', 'FreeRTOS'],
+    title: 'GM Generic Remote',
+    status: 'Own product · working device and released app',
+    body: 'One small rechargeable device and a phone app that replace the remotes at home: TV, air conditioner, receiver, fan and audio, at home or from anywhere.',
+    href: '/projects/gm-generic-remote',
+    tags: ['Own product', 'Smart home', 'Mobile app'],
   },
 ];
