@@ -32,6 +32,7 @@ I work on EV charging and power electronics, automotive telematics, cellular IoT
 | Project | What I did | Key tech |
 |---|---|---|
 | [**22 kW EV AC Charger**](https://hossamemad5566.github.io/projects/ev-ac-charger) | Hardware of a three-phase Mode 3 charging station: mains power board + stacked logic board, released for manufacture | 400 VAC / 32 A · IEC 61851-1 · IEC 60664-1 isolation · KiCad DRC + Python creepage checks |
+| [**GM Generic Remote**](https://hossamemad5566.github.io/projects/gm-generic-remote) | My own idea and product, end to end: the device and its mobile app | Smart home · one app for every remote · Android |
 | [**SEIFence Gen2 — IoT Tracker**](https://hossamemad5566.github.io/projects/seifence) | Diagnosed V1 field failures, designed Hardware V2, moved 120+ units to production | Multi-layer PCB · GNSS · GSM · RF antenna fix |
 | [**ForWheelz — Automotive Telematics ECU**](https://hossamemad5566.github.io/projects/forwheelz) | Hardware lead: architecture → layout → manufacturing package | STM32 · 3× CAN (HS/SWCAN) · USB · GSM RF · EMI |
 | [**SEITech Box — Industrial IoT Gateway**](https://hossamemad5566.github.io/projects/seitech-box) | Reverse-engineered and redesigned the gateway | ESP32-S3 · 4G/GPS · RS232/RS485 · KiCad |

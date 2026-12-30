@@ -1,6 +1,6 @@
 # Source of the CV PDF (public/Hossam_Emad_Mohamed_Osman.pdf). Edit here, then: python3 scripts/make-cv.py (needs reportlab + Carlito font)
 from reportlab.lib.pagesizes import letter
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, ListFlowable, ListItem, HRFlowable, KeepTogether
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, ListFlowable, ListItem, HRFlowable, KeepTogether, CondPageBreak
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -10,7 +10,7 @@ d='/usr/share/fonts/truetype/crosextra/'
 for n,f in [('C','Carlito-Regular'),('C-B','Carlito-Bold'),('C-I','Carlito-Italic'),('C-BI','Carlito-BoldItalic')]:
     pdfmetrics.registerFont(TTFont(n,d+f+'.ttf'))
 addMapping('C',0,0,'C');addMapping('C',1,0,'C-B');addMapping('C',0,1,'C-I');addMapping('C',1,1,'C-BI')
-B=ParagraphStyle('b',fontName='C',fontSize=9.1,leading=10.6)
+B=ParagraphStyle('b',fontName='C',fontSize=8.7,leading=10.0)
 name=ParagraphStyle('n',fontName='C-B',fontSize=18,leading=22,alignment=1)
 cen=ParagraphStyle('c',parent=B,alignment=1)
 H=ParagraphStyle('h',fontName='C-B',fontSize=11.5,leading=13,spaceBefore=3)
@@ -18,7 +18,7 @@ P=ParagraphStyle('p',parent=B,spaceBefore=2.4)
 sm=ParagraphStyle('s',parent=B,spaceBefore=2)
 def sec(t): return [Paragraph(t,H),HRFlowable(width='100%',thickness=0.8,color=colors.black,spaceBefore=1,spaceAfter=2)]
 def bl(items): return ListFlowable([ListItem(Paragraph(i,B),leftIndent=10,value='•') for i in items],bulletType='bullet',start='•',leftIndent=10,bulletFontSize=7,spaceBefore=1)
-def proj(t,items): return [Paragraph(f'<b>{t}</b>',P),bl(items)]
+def proj(t,items): return [CondPageBreak(36),Paragraph(f'<b>{t}</b>',P),bl(items)]
 s=[]
 s+= [Paragraph('HOSSAM EMAD MOHAMED OSMAN',name),Paragraph('<i>Hardware Engineer | Power Electronics | Embedded Systems</i>',cen),
  Paragraph('Giza, Egypt | hossam.emad.5566@gmail.com | +20 101 589 1738',cen),
@@ -90,6 +90,12 @@ s.append(Spacer(1,2))
 s.append(Paragraph('<b>Embedded Systems Engineer</b> <i>Jan 2024 – Feb 2024</i>',P))
 s.append(Paragraph('<i>Noziqs Medical — Nasr City (Short-term contract engagement)</i>',B))
 s.append(bl(['Developed embedded firmware for operating tables, improving system functionality by 30%.','Reduced device downtime by 20% via board-level troubleshooting and root-cause analysis.']))
+s+=sec('OWN PRODUCT')
+s.append(Paragraph('<b>Product Owner — GM Generic Remote</b> <i>Dec 2026 – Present | gm-generic-remote.web.app</i>',B))
+s.append(bl([
+'Own the idea and the full product, from concept, hardware and embedded software to the mobile app, testing and release: one rechargeable device that replaces the remotes at home.',
+'Controls TVs, air conditioners, receivers and more from one phone app, at home or from anywhere, with 9,900+ ready remotes, scenes and schedules.',
+'Working prototype proven on real TVs and receivers (409 of 409 commands in an overnight test); Android app released in Arabic and English with its own product page.']))
 s+=sec('EDUCATION')
 s.append(Paragraph('<b>Bachelor of Electronics and Control Engineering</b> <i>Sep 2017 – Jul 2022</i>',B))
 s.append(Paragraph('<i>Menoufia University | Grade: Very Good</i>',B))

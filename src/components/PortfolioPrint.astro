@@ -49,7 +49,7 @@ const L = ar
       .metric { border: 1px solid #d5e3ee; border-radius: 8px; padding: 9px 10px; }
       .metric b { display: block; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15pt; color: #1a8094; }
       .metric span { font-size: 8pt; color: #4a5d70; line-height: 1.3; display: block; }
-      h2.sec { font-size: 12.5pt; color: #1a8094; text-transform: uppercase; letter-spacing: 0.12em; margin: 16px 0 7px; padding-bottom: 4px; border-bottom: 1.5px solid #5fd4e8; }
+      h2.sec { font-size: 12.5pt; color: #1a8094; text-transform: uppercase; letter-spacing: 0.12em; margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1.5px solid #5fd4e8; }
       [dir='rtl'] h2.sec { letter-spacing: 0; text-transform: none; }
       .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
       .skills p { font-size: 9pt; }
@@ -57,7 +57,7 @@ const L = ar
       .project { break-inside: avoid; page-break-inside: avoid; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid #e3ebf2; }
       .project:last-child { border-bottom: 0; }
       .project img { width: 100%; border-radius: 6px; display: block; }
-      .lab-img { max-height: 135px; object-fit: cover; }
+      .lab-img { max-height: 64px; object-fit: cover; }
       .project .cat { font-size: 8pt; color: #1a8094; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
       [dir='rtl'] .project .cat { letter-spacing: 0; }
       .project h3 { font-size: 12pt; margin: 3px 0 5px; }
@@ -68,16 +68,16 @@ const L = ar
       .project dd { margin: 0; color: #1b2a3a; }
       .project .role { margin-top: 6px; font-size: 8.8pt; }
       .project .role b { color: #0a1a2b; }
-      .tl { display: grid; gap: 9px; }
+      .tl { display: grid; gap: 6px; }
       .tl .when { font-size: 8pt; color: #1a8094; font-weight: 600; }
       .tl b { color: #0a1a2b; }
       .tl .org { color: #6a7d90; font-size: 8.5pt; }
-      .tl p.body { font-size: 9pt; margin-top: 2px; }
+      .tl p.body { font-size: 8.4pt; line-height: 1.4; margin-top: 2px; }
       .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-      .certs li { margin-bottom: 4px; font-size: 9pt; }
+      .certs li { margin-bottom: 2px; font-size: 8.4pt; }
       .certs a { color: #1a8094; text-decoration: none; }
       ul { margin: 0; padding-inline-start: 16px; }
-      .contact { background: #ecfbfe; border: 1px solid #b8f1fa; border-radius: 8px; padding: 12px 14px; margin-top: 14px; font-size: 9.5pt; }
+      .contact { background: #ecfbfe; border: 1px solid #b8f1fa; border-radius: 8px; padding: 6px 14px; margin-top: 8px; font-size: 9.5pt; }
       .contact a { color: #0a1a2b; font-weight: 600; text-decoration: none; }
       .note { font-size: 8pt; color: #6a7d90; margin-top: -2px; margin-bottom: 4px; }
       .ltr { direction: ltr; unicode-bidi: isolate; }
@@ -108,25 +108,23 @@ const L = ar
 
     </section>
 
-    <!-- Projects (3 per page) -->
-    {[0, 3].map((start, i) => (
-      <section class="page">
-        <h2 class="sec" style="margin-top:0">{L.projects}{i ? ` (${ar ? 'تابع' : 'cont.'})` : ''}</h2>
-        {i === 0 && <p class="note">{L.note}</p>}
-        {projects.slice(start, start + 3).map((p) => (
-          <article class="project">
-            <div><img src={p.images[0]} alt="" /></div>
-            <div>
-              <p class="cat">{p.category}</p>
-              <h3>{p.title}</h3>
-              <p class="sum">{p.summary}</p>
-              <dl>{p.specs.slice(0, 4).map((s) => (<div><dt>{s.label}</dt><dd>{s.value}</dd></div>))}</dl>
-              <p class="role"><b>{L.role}:</b> {p.role}</p>
-            </div>
-          </article>
-        ))}
-      </section>
-    ))}
+    <!-- Projects: flow over as many pages as they need, never split inside a project -->
+    <section class="page">
+      <h2 class="sec" style="margin-top:0">{L.projects}</h2>
+      <p class="note">{L.note}</p>
+      {projects.slice(0, 7).map((p) => (
+        <article class="project">
+          <div><img src={p.images[0]} alt="" /></div>
+          <div>
+            <p class="cat">{p.category}</p>
+            <h3>{p.title}</h3>
+            <p class="sum">{p.summary}</p>
+            <dl>{p.specs.slice(0, 4).map((s) => (<div><dt>{s.label}</dt><dd>{s.value}</dd></div>))}</dl>
+            <p class="role"><b>{L.role}:</b> {p.role}</p>
+          </div>
+        </article>
+      ))}
+    </section>
 
     <!-- Last page: lab, education, certifications, contact -->
     <section class="page">

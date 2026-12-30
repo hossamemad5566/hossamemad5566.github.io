@@ -20,6 +20,10 @@ export interface Project {
   outcome: string;
   lessons: string[];
   lab?: boolean;
+  /** Optional detail blocks, shown after the overview. */
+  sections?: { title: string; items: string[] }[];
+  /** Optional public links, shown under the header. */
+  links?: { label: string; url: string }[];
 }
 
 const p = (slug: string) => `/projects/${slug}`;
@@ -59,6 +63,47 @@ export const allProjects: Project[] = [
       'On a mains board, write the safety spacings as DRC rules before routing, and check every rule set against the real placement first.',
       'DRC measures straight lines; creepage follows the surface — a small script on the real geometry catches what DRC misses.',
       'One layout for 3-phase and 1-phase builds keeps two products on one set of tested copper; only the BOM changes.',
+    ],
+  },
+  {
+    slug: 'gm-generic-remote',
+    title: 'GM Generic Remote — One Smart Remote for Every Device at Home',
+    category: 'Own product · Device + Mobile app',
+    chip: 'Own product',
+    summary: 'My own product, from idea to working device and released app: one small rechargeable device that replaces the remotes at home and puts the TV, air conditioner, receiver, fan and audio on one phone app — at home or from anywhere.',
+    tags: ['Own product', 'Smart home', 'Product design', 'Mobile app', 'End-to-end'],
+    href: p('gm-generic-remote'),
+    image: '/images/projects/gm-generic-remote/hero.webp',
+    images: ['/images/projects/gm-generic-remote/hero.webp', '/images/projects/gm-generic-remote/app-automation.webp'],
+    links: [{ label: 'Product page and Android app', url: 'https://gm-generic-remote.web.app/?lang=en' }],
+    specs: [
+      { label: 'Controls', value: 'TV, air conditioner, receiver, audio, fan, projector and light' },
+      { label: 'Works', value: 'In the room, from another room, or from outside the home' },
+      { label: 'Ready remotes', value: '9,900+, and it learns from the original remote' },
+      { label: 'Automation', value: 'Scenes, schedules and timers' },
+      { label: 'App', value: 'Android, Arabic and English' },
+      { label: 'Status', value: 'Working prototype, app released' },
+    ],
+    role: 'Owner of the idea and the product: concept, product design, hardware, embedded software, mobile app, testing on real devices, and release.',
+    overview: 'Every home has a pile of remotes, and air conditioners rarely have an app. GM Generic Remote is one small device that takes their place. You add a device by picking it from the store, by pressing a key on its original remote so the product suggests a match, or by teaching it key by key. After that, one app controls everything.',
+    sections: [
+      {
+        title: 'What it does',
+        items: [
+          'One app for every remote at home, with a full screen for the air conditioner and a familiar layout for each device.',
+          'Scenes that run several devices with one tap, plus schedules and timers.',
+          'Control at home keeps working when the internet is down.',
+          'Runs on a rechargeable battery.',
+          'Backup of your remotes, and updates from the phone.',
+        ],
+      },
+    ],
+    challenge: 'It has to be as dependable as the remote it replaces. People expect a key to work every time, on devices from hundreds of brands, without reading a manual.',
+    outcome: 'The prototype controls real LG and Samsung TVs and receivers, at home and over mobile data. In an overnight test it carried out 409 of 409 commands. The app is released, with its own page and tutorial videos in Arabic and English. The production version of the device is in preparation.',
+    lessons: [
+      'Setup decides whether people keep a product, so adding a remote had to start with one key press.',
+      'Test the bad moments, such as power cuts and lost internet, as seriously as normal use.',
+      'Owning the whole product makes every trade-off visible: a choice in the device shows up in the app.',
     ],
   },
   {
