@@ -51,11 +51,11 @@ export const allProjects: Project[] = [
     ],
     role: 'Hardware designer: I designed the hardware from system architecture and schematics through safety rules, PCB design and the released manufacturing package.',
     overview: 'An AC charging station for electric vehicles, rated 22 kW on three phases. I took the hardware from requirements to release: architecture, component selection, schematics, PCB design, isolation rules, manufacturing files and hardware inputs for the CE technical file. To protect the design, this page describes the experience only; it does not show the boards or how the circuits are built.',
-    challenge: 'High-power mains and low-voltage circuits that a user can touch have to live in one product, so insulation coordination to IEC 60664-1 drove the design. Standard PCB rule checks measure straight-line clearance and cannot measure creepage along the board surface, so they were not enough on their own.',
+    challenge: 'High-power mains and low-voltage circuits that a user can touch have to live in one product, so insulation coordination to IEC 60664-1 drove the design. A clearance rule measures the straight line through air; creepage follows the board surface around slots and needs its own check, so I verified both separately.',
     outcome: 'I turned the safety spacings into custom KiCad DRC rules and wrote Python checks that measure creepage on the real board geometry, so every rule set was proven against the actual layout. The design was released with a full manufacturing package.',
     lessons: [
       'On a mains board, write the safety spacings as DRC rules before routing, and check every rule set against the real placement first.',
-      'DRC measures straight lines; creepage follows the surface — a small script on the real geometry catches what DRC misses.',
+      'Clearance and creepage are two different distances: check them separately, and re-check creepage on the real geometry after every placement change.',
     ],
   },
   {
