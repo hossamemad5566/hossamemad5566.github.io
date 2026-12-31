@@ -2,8 +2,8 @@
 <h3 align="center">Hardware & Embedded Software Engineer · Power Electronics · PCB Design · Firmware · EV Charging, Automotive & Industrial IoT</h3>
 
 <p align="center">
-  <a href="https://hossamemad5566.github.io"><img src="https://img.shields.io/badge/Portfolio-hossamemad5566.github.io-0ea5e9?style=for-the-badge&logo=astro&logoColor=white" alt="Portfolio"></a>
-  <a href="https://hossamemad5566.github.io/Hossam_Emad_Mohamed_Osman.pdf"><img src="https://img.shields.io/badge/CV-Download%20PDF-334155?style=for-the-badge&logo=readthedocs&logoColor=white" alt="CV"></a>
+  <a href="https://hossam-emad.web.app"><img src="https://img.shields.io/badge/Portfolio-hossam--emad.web.app-0ea5e9?style=for-the-badge&logo=astro&logoColor=white" alt="Portfolio"></a>
+  <a href="https://hossam-emad.web.app/Hossam_Emad_Mohamed_Osman.pdf"><img src="https://img.shields.io/badge/CV-Download%20PDF-334155?style=for-the-badge&logo=readthedocs&logoColor=white" alt="CV"></a>
   <a href="https://linkedin.com/in/hossamemad5566"><img src="https://img.shields.io/badge/LinkedIn-hossamemad5566-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="mailto:hossam.emad.5566@gmail.com"><img src="https://img.shields.io/badge/Email-Contact%20me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
@@ -31,30 +31,29 @@ I work on EV charging and power electronics, automotive telematics, cellular IoT
 
 | Project | What I did | Key tech |
 |---|---|---|
-| [**22 kW EV AC Charger**](https://hossamemad5566.github.io/projects/ev-ac-charger) | Hardware of a three-phase charging station, from architecture to manufacturing files | IEC 61851-1 · IEC 60664-1 isolation · KiCad DRC + Python creepage checks |
-| [**GM Generic Remote**](https://hossamemad5566.github.io/projects/gm-generic-remote) | My own idea and product, end to end: the device and its mobile app | Smart home · one app for every remote · Android |
-| [**SEIFence Gen2 — IoT Tracker**](https://hossamemad5566.github.io/projects/seifence) | Diagnosed V1 field failures, designed Hardware V2, moved 120+ units to production | Multi-layer PCB · GNSS · GSM · RF antenna fix |
-| [**ForWheelz — Automotive Telematics ECU**](https://hossamemad5566.github.io/projects/forwheelz) | Hardware lead: architecture → layout → manufacturing package | STM32 · 3× CAN (HS/SWCAN) · USB · GSM RF · EMI |
-| [**SEITech Box — Industrial IoT Gateway**](https://hossamemad5566.github.io/projects/seitech-box) | Reverse-engineered and redesigned the gateway | ESP32-S3 · 4G/GPS · RS232/RS485 · KiCad |
-| [**3-Cell BMS & Backup Power Module**](https://hossamemad5566.github.io/projects/seitech-bms) | Power path + BMS design, hand assembly, validation | 3S Li-ion · DC-DC · protection |
-| [**Access Control Board**](https://hossamemad5566.github.io/projects/access-control-board) | Schematic → layout → full production package | STM32F401 · Ethernet · isolated RS485 · EEPROM |
-| [**Industrial IoT Controller Platform**](https://hossamemad5566.github.io/projects/hw-inventor) | Hardware course graduation project: designed, assembled and brought up the whole platform | STM32F407 + ESP32-S3 · CAN · RS-485 · QSPI |
-| [**Smart Wi-Fi Switch**](https://hossamemad5566.github.io/projects/smart-wifi-switch) | My own product — 30 units built and tested | ESP8266 · isolated AC section · KiCad |
+| [**22 kW EV AC Charger**](https://hossam-emad.web.app/projects/ev-ac-charger) | Hardware of a three-phase charging station, from architecture to manufacturing files | IEC 61851-1 · IEC 60664-1 isolation · KiCad DRC + Python creepage checks |
+| [**GM Generic Remote**](https://hossam-emad.web.app/projects/gm-generic-remote) | My own idea and product, end to end: the device and its mobile app | Smart home · one app for every remote · Android |
+| [**SEIFence Gen2 — IoT Tracker**](https://hossam-emad.web.app/projects/seifence) | Diagnosed V1 field failures, designed Hardware V2, moved 120+ units to production | Multi-layer PCB · GNSS · GSM · RF antenna fix |
+| [**ForWheelz — Automotive Telematics ECU**](https://hossam-emad.web.app/projects/forwheelz) | Hardware lead: architecture → layout → manufacturing package | STM32 · 3× CAN (HS/SWCAN) · USB · GSM RF · EMI |
+| [**SEITech Box — Industrial IoT Gateway**](https://hossam-emad.web.app/projects/seitech-box) | Reverse-engineered and redesigned the gateway | ESP32-S3 · 4G/GPS · RS232/RS485 · KiCad |
+| [**3-Cell BMS & Backup Power Module**](https://hossam-emad.web.app/projects/seitech-bms) | Power path + BMS design, hand assembly, validation | 3S Li-ion · DC-DC · protection |
+| [**Access Control Board**](https://hossam-emad.web.app/projects/access-control-board) | Schematic → layout → full production package | STM32F401 · Ethernet · isolated RS485 · EEPROM |
+| [**Industrial IoT Controller Platform**](https://hossam-emad.web.app/projects/hw-inventor) | Hardware course graduation project: designed, assembled and brought up the whole platform | STM32F407 + ESP32-S3 · CAN · RS-485 · QSPI |
+| [**Smart Wi-Fi Switch**](https://hossam-emad.web.app/projects/smart-wifi-switch) | My own product — 30 units built and tested | ESP8266 · isolated AC section · KiCad |
 
 ## 💻 Firmware & software work
 
 | Project | What I did | Key tech |
 |---|---|---|
-| [**SEIFence production firmware**](https://hossamemad5566.github.io/projects/seifence) | Python prototype for validation, then production RTOS firmware in C | FreeRTOS · SMS/MQTT/HTTP · GPS parsing · FOTA · geofencing |
+| [**SEIFence production firmware**](https://hossam-emad.web.app/projects/seifence) | Python prototype for validation, then production RTOS firmware in C | FreeRTOS · SMS/MQTT/HTTP · GPS parsing · FOTA · geofencing |
 | **SeitechBox gateway firmware** | Cloud connectivity and hardware control for the industrial gateway | ESP32 · MQTT · RS485 · Wi-Fi/4G |
 | **Operating-table firmware** (Noziqs Medical) | Embedded firmware + board-level root-cause analysis | Embedded C · +30% functionality, −20% downtime |
 | [**EmbeddedDrivers**](https://github.com/hossamemad5566/EmbeddedDrivers) | Layered (MCAL/HAL) driver library written from scratch | ATmega32 / ATmega328P · DIO · ADC · UART · Timers · EXTI · LCD · Keypad |
 | [**AVR_WORK**](https://github.com/hossamemad5566/AVR_WORK) | Peripheral drivers, test apps, a small RTOS app and a smart-home demo | ATmega32 · SPI master/slave · TWI/I²C · UART · RTOS |
 | [**ARM**](https://github.com/hossamemad5566/ARM) | STM32 FreeRTOS projects, bootloader test, sensor drivers | STM32F103 · FreeRTOS · bootloader · HC-SR04 |
 | [**Shared_Projects**](https://github.com/hossamemad5566/Shared_Projects) | NTI team projects: fingerprint access and an ADAS cross-control system | AVR · Embedded C · sensors |
-| [**Portfolio site**](https://github.com/hossamemad5566/hossamemad5566.github.io) | Bilingual (EN/AR) static portfolio with generated PDF CV | Astro · TypeScript · Tailwind · GitHub Actions |
 
-> Most of my professional work is closed-source. The case studies on my [portfolio](https://hossamemad5566.github.io) show it with block diagrams and design details.
+> Most of my professional work is closed-source. The case studies on my [portfolio](https://hossam-emad.web.app) show it with block diagrams and design details.
 
 ---
 
@@ -116,4 +115,4 @@ High-Speed Board Design (EsteemPCB, 2026) · Simulink & Stateflow Onramp (MathWo
 
 ---
 
-<p align="center"><i>Open to hardware and embedded roles — <a href="https://hossamemad5566.github.io/#contact">get in touch</a>.</i></p>
+<p align="center"><i>Open to hardware and embedded roles — <a href="https://hossam-emad.web.app/#contact">get in touch</a>.</i></p>

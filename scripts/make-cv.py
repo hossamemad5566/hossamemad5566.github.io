@@ -22,7 +22,7 @@ def proj(t,items): return [CondPageBreak(36),Paragraph(f'<b>{t}</b>',P),bl(items
 s=[]
 s+= [Paragraph('HOSSAM EMAD MOHAMED OSMAN',name),Paragraph('<i>Hardware Engineer | Power Electronics | Embedded Systems</i>',cen),
  Paragraph('Giza, Egypt | hossam.emad.5566@gmail.com | +20 101 589 1738',cen),
- Paragraph('LinkedIn: linkedin.com/in/hossamemad5566 | Portfolio: hossamemad5566.github.io',cen)]
+ Paragraph('LinkedIn: linkedin.com/in/hossamemad5566 | Portfolio: hossam-emad.web.app',cen)]
 s+=sec('PROFESSIONAL SUMMARY')
 s.append(Paragraph('Hardware Engineer with 3 years of hands-on experience in hardware design, PCB layout, firmware development, and production support. Proven ability to independently identify field issues, propose solutions, and deliver improved hardware and firmware revisions end-to-end. Experienced in power electronics and EV charging (22 kW three-phase AC, IEC 60664-1 isolation), RF design, automotive and industrial IoT systems, multi-layer high-speed PCB design, EMI mitigation, controlled impedance routing, BMS, and RTOS-based firmware — with full product lifecycle ownership from concept through manufacturing and deployment.',B))
 s+=sec('TECHNICAL SKILLS')
