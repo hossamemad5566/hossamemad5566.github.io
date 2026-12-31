@@ -7,13 +7,13 @@ export const goatcounterCode = 'hossamemad';
 
 export const contact = {
   email: 'hossam.emad.5566@gmail.com',
-  whatsapp: 'https://wa.me/201015891738?text=Hi%20Hossam%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.',
+  whatsapp: 'https://wa.me/201015891738?text=Hi%20Hossam%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20get%20in%20touch.',
   linkedin: 'https://linkedin.com/in/hossamemad5566',
   github: 'https://github.com/hossamemad5566',
 };
 
 export const metrics = [
-  { value: '22 kW', label: 'three-phase EV AC charger, mains power + logic boards' },
+  { value: '22 kW', label: 'three-phase EV AC charger hardware' },
   { value: '120+', label: 'tracker units moved to production V2' },
   { value: '3× CAN', label: 'automotive telematics ECU, hardware lead' },
   { value: 'Multi-layer', label: 'impedance-controlled PCB designs' },

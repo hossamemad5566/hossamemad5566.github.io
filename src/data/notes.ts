@@ -86,7 +86,7 @@ export const notes: Note[] = [
     body: [
       { h: 'KiCad' },
       { ul: [
-        'Free, with no licence limits — easy to share with clients and freelancers.',
+        'Free, with no licence limits — easy to share with anyone on a project.',
         'Good enough for most 2–4 layer boards; I have shipped industrial and IoT designs with it.',
         'Library work is on you.',
       ] },

@@ -10,6 +10,10 @@ const lang = getLang(Astro.url);
 const T = t(lang);
 const ar = lang === 'ar';
 const projects = featuredProjects.map((p) => localizeProject(p, lang));
+const groups = [
+  { title: T.groupSeitech, items: projects.filter((p) => p.group === 'seitech') },
+  { title: T.groupIndependent, items: projects.filter((p) => p.group === 'independent').slice(0, 2) },
+];
 const switchProject = localizeProject(allProjects.find((p) => p.slug === 'smart-wifi-switch')!, lang);
 const stats = ar ? metricsAr : metrics;
 const labItems = ar ? labAr : lab;
@@ -112,7 +116,10 @@ const L = ar
     <section class="page">
       <h2 class="sec" style="margin-top:0">{L.projects}</h2>
       <p class="note">{L.note}</p>
-      {projects.slice(0, 7).map((p) => (
+      {groups.map((g) => (
+      <Fragment>
+      <h3 style="font-size:12.5pt;margin:12px 0 2px;break-after:avoid">{g.title}</h3>
+      {g.items.map((p) => (
         <article class="project">
           <div><img src={p.images[0]} alt="" /></div>
           <div>
@@ -123,6 +130,8 @@ const L = ar
             <p class="role"><b>{L.role}:</b> {p.role}</p>
           </div>
         </article>
+      ))}
+      </Fragment>
       ))}
     </section>
 

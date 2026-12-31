@@ -19,6 +19,8 @@ export interface Project {
   challenge: string;
   outcome: string;
   lessons: string[];
+  /** Home and PDF section: SEITech work, or independent / academic work. */
+  group: 'seitech' | 'independent';
   lab?: boolean;
   /** Optional detail blocks, shown after the overview. */
   sections?: { title: string; items: string[] }[];
@@ -31,42 +33,34 @@ const p = (slug: string) => `/projects/${slug}`;
 export const allProjects: Project[] = [
   {
     slug: 'ev-ac-charger',
-    title: '22 kW EV AC Charger — Three-Phase Mode 3 Charging Station Hardware',
+    group: 'independent',
+    title: '22 kW EV AC Charger — Three-Phase Charging Station Hardware',
     category: 'E-mobility · Power electronics · Hardware design',
     chip: '22 kW · 3-phase AC',
-    summary: 'Complete hardware of a 22 kW three-phase AC charger for electric vehicles (Mode 3, Type 2 socket): a 2-layer, 2 oz mains power board with switching, metering and residual-current protection, and a stacked multi-layer Wi-Fi/BLE logic board — designed for the CE mark under EN IEC 61851-1, with reinforced isolation checked by custom rules and scripts.',
+    summary: 'Hardware design of a 22 kW three-phase AC charger for electric vehicles, from architecture to released manufacturing files — designed towards the CE mark under EN IEC 61851-1, with mains isolation to IEC 60664-1.',
     tags: ['EV charging', 'Mains / 400 VAC', 'IEC 61851-1', 'Insulation coordination', 'KiCad', 'Python', 'End-to-end'],
     href: p('ev-ac-charger'),
-    image: '/images/projects/ev-ac-charger/hero.png',
-    images: [
-      '/images/projects/ev-ac-charger/hero.png',
-      '/images/projects/ev-ac-charger/diagram.svg',
-      '/images/projects/ev-ac-charger/power-board-3d.webp',
-      '/images/projects/ev-ac-charger/power-board-top.webp',
-      '/images/projects/ev-ac-charger/power-board-bottom.webp',
-      '/images/projects/ev-ac-charger/logic-board-3d.webp',
-      '/images/projects/ev-ac-charger/logic-board-top.webp',
-    ],
+    image: '/images/projects/ev-ac-charger/cover.png',
+    images: ['/images/projects/ev-ac-charger/cover.png'],
     specs: [
-      { label: 'Rating', value: '22 kW: 3 × 400 VAC, 32 A per phase · 7.4 kW single-phase build from the same boards' },
-      { label: 'Standard', value: 'Mode 3, Type 2 socket outlet with lock · EN IEC 61851-1 (CE)' },
-      { label: 'Isolation', value: 'IEC 60664-1, OVC III, PD3 · 5.5 mm clearance / 8.0 mm creepage mains-to-SELV · routed isolation slots' },
-      { label: 'Power board', value: '2-layer, 2 oz, 212 × 220 mm · 4-pole relay with weld detection · 3-phase energy meter · DC residual-current detection · isolated supplies' },
-      { label: 'Logic board', value: 'Multi-layer, 70 × 50 mm · Wi-Fi/BLE MCU · Control Pilot (±12 V PWM) · Proximity Pilot · isolated RS485 · RTC · lock driver' },
-      { label: 'Tools', value: 'KiCad 10 with custom DRC rules · Python (Shapely) creepage checks · JLCPCB fabrication and assembly' },
+      { label: 'Rating', value: '22 kW, three-phase AC' },
+      { label: 'Standards', value: 'EN IEC 61851-1 (CE) · IEC 60664-1 insulation coordination' },
+      { label: 'Scope', value: 'Architecture, schematics, PCB design, safety rules, manufacturing files' },
+      { label: 'Tools', value: 'KiCad with custom DRC rules · Python creepage checks' },
+      { label: 'Confidentiality', value: 'Board images, schematics and circuit details are not published' },
     ],
-    role: 'Freelance hardware designer: designed the complete hardware myself, from system architecture and schematics through safety rules, PCB design and the released manufacturing and CE design package.',
-    overview: 'A wall-mounted AC charging station for electric vehicles that delivers 22 kW over three phases (400 V, 32 A per phase), or 7.4 kW single-phase from the same boards with a different BOM. The hardware is split into two stacked boards. The power board carries the full mains path: a 4-pole relay with PWM coil hold and weld detection, a three-phase energy meter with current transformers that runs at mains potential, DC residual-current detection that opens the relay in hardware, the isolated auxiliary supplies, and the socket interface (lock motor, temperature sensing, Control Pilot and Proximity Pilot). The logic board holds a Wi-Fi/BLE microcontroller, the ±12 V 1 kHz Control Pilot generator and read-back, Proximity Pilot sensing for the cable rating, isolated RS485, a real-time clock and a status LED.',
-    challenge: 'Mains at 400 V and 32 A per phase shares the power board with low-voltage circuits that a user can touch, so the design had to meet IEC 60664-1 insulation coordination for overvoltage category III and pollution degree 3: 5.5 mm clearance and 8.0 mm creepage across the reinforced barrier, 6.3 mm creepage between phases, and only certified parts crossing the barrier. KiCad\'s DRC checks straight-line clearance but cannot measure creepage around isolation slots, and two earlier rule sets had blocked routing on the real placement.',
-    outcome: 'I wrote the spacings as net classes and custom KiCad DRC rules, and built Python (Shapely) checks that re-measure creepage around the isolation slots on the real placement, so no rule set is released unless the routing still fits. Placement fixes from those checks closed every short creepage path, and the 32 A path runs as 2 oz copper pours. The design was released as V1 REV0: Gerbers, BOM and pick-and-place files for 3-phase and 1-phase builds, CE technical-file inputs, a firmware interface document, and an interactive board viewer.',
+    role: 'Hardware designer: I designed the hardware from system architecture and schematics through safety rules, PCB design and the released manufacturing package.',
+    overview: 'An AC charging station for electric vehicles, rated 22 kW on three phases. I took the hardware from requirements to release: architecture, component selection, schematics, PCB design, isolation rules, manufacturing files and hardware inputs for the CE technical file. To protect the design, this page describes the experience only; it does not show the boards or how the circuits are built.',
+    challenge: 'High-power mains and low-voltage circuits that a user can touch have to live in one product, so insulation coordination to IEC 60664-1 drove the design. Standard PCB rule checks measure straight-line clearance and cannot measure creepage along the board surface, so they were not enough on their own.',
+    outcome: 'I turned the safety spacings into custom KiCad DRC rules and wrote Python checks that measure creepage on the real board geometry, so every rule set was proven against the actual layout. The design was released with a full manufacturing package.',
     lessons: [
       'On a mains board, write the safety spacings as DRC rules before routing, and check every rule set against the real placement first.',
       'DRC measures straight lines; creepage follows the surface — a small script on the real geometry catches what DRC misses.',
-      'One layout for 3-phase and 1-phase builds keeps two products on one set of tested copper; only the BOM changes.',
     ],
   },
   {
     slug: 'gm-generic-remote',
+    group: 'independent',
     title: 'GM Generic Remote — One Smart Remote for Every Device at Home',
     category: 'Own product · Device + Mobile app',
     chip: 'Own product',
@@ -108,6 +102,7 @@ export const allProjects: Project[] = [
   },
   {
     slug: 'seifence',
+    group: 'seitech',
     title: 'SEIFence Gen2 — IoT Field Tracking Device',
     category: 'IoT · Hardware + Firmware',
     chip: 'Cellular + GNSS SoC',
@@ -135,6 +130,7 @@ export const allProjects: Project[] = [
   },
   {
     slug: 'forwheelz',
+    group: 'seitech',
     title: 'ForWheelz — Automotive Telematics ECU',
     category: 'Automotive · Hardware lead',
     chip: 'STM32',
@@ -161,6 +157,7 @@ export const allProjects: Project[] = [
   },
   {
     slug: 'seitech-box',
+    group: 'seitech',
     title: 'SEITech Box — Industrial IoT Gateway',
     category: 'Industrial IoT · Redesign',
     chip: 'ESP32-S3',
@@ -187,6 +184,7 @@ export const allProjects: Project[] = [
   },
   {
     slug: 'seitech-bms',
+    group: 'seitech',
     title: '3-Cell BMS & Backup Power Module',
     category: 'Power · BMS',
     chip: '3S Li-ion BMS',
@@ -213,6 +211,7 @@ export const allProjects: Project[] = [
   },
   {
     slug: 'access-control-board',
+    group: 'seitech',
     title: 'Access Control Board — Industrial Ethernet & RS485 I/O Controller',
     category: 'Industrial control',
     chip: 'STM32F401',
@@ -238,15 +237,16 @@ export const allProjects: Project[] = [
     ],
   },
   {
-    slug: 'delivery-secure-box',
-    title: 'Delivery Secure Box (VAULTIQ) — Smart Parcel Locker Controller',
-    category: 'Freelance · Client project',
+    slug: 'smart-parcel-locker',
+    group: 'independent',
+    title: 'Smart Parcel Locker Controller',
+    category: 'Smart locker · IoT hardware',
     chip: 'ESP32-S3 + DVP camera',
     summary: 'A multi-layer ESP32-S3 controller for a smart parcel locker that captures a photo of every delivery over a DVP camera, reports over wired Ethernet or Wi-Fi, and drives a 12 V solenoid lock.',
     tags: ['ESP32-S3', 'Camera DVP', 'Ethernet', 'Multi-layer PCB', 'Controlled impedance', 'KiCad', 'Power design', 'IoT'],
-    href: p('delivery-secure-box'),
-    image: '/images/projects/delivery-secure-box/diagram.svg',
-    images: ['/images/projects/delivery-secure-box/diagram.svg'],
+    href: p('smart-parcel-locker'),
+    image: '/images/projects/smart-parcel-locker/diagram.svg',
+    images: ['/images/projects/smart-parcel-locker/diagram.svg'],
     specs: [
       { label: 'MCU', value: 'ESP32-S3-WROOM-1 (Wi-Fi + BLE 5), octal PSRAM' },
       { label: 'Camera', value: '24-pin DVP FPC, OV2640 / OV3660 / OV5640, 8-bit, XCLK 20 MHz' },
@@ -256,7 +256,7 @@ export const allProjects: Project[] = [
       { label: 'PCB', value: 'Multi-layer, 1.6 mm, 100 × 76 mm, controlled impedance' },
       { label: 'Tools', value: 'KiCad 10, custom DRC rules, JLCPCB / LCSC BOM' },
     ],
-    role: 'Freelance hardware designer: full controller PCB in KiCad 10 — architecture, power tree, schematic, multi-layer controlled-impedance layout, custom DRC rules and pre-fabrication design review.',
+    role: 'Hardware designer: full controller PCB in KiCad 10 — architecture, power tree, schematic, multi-layer controlled-impedance layout, custom DRC rules and pre-fabrication design review.',
     overview: 'A smart parcel locker controller. It photographs every delivery over a DVP camera, reports over wired Ethernet or Wi-Fi, reads a keypad and a proximity sensor, and drives a 12 V solenoid lock. I designed the full board in KiCad 10: 12 V input protection (SMAJ15A TVS, SS54 reverse-polarity diode, PTC fuse), a 12 → 5 → 3.3 V power tree with dedicated low-noise SGM2036 LDOs for the camera analog and core rails, an ESP32-S3-WROOM-1 with octal PSRAM for frame buffers, an ENC28J60 10BASE-T port with an integrated-magnetics RJ45, a PCA9554 I²C expander for the keypad and status LEDs, an opto-isolated NPN proximity input and a flyback-protected relay driver for the lock — on a 100 × 76 mm multi-layer board built for JLCPCB controlled impedance.',
     challenge: 'This was my first DVP camera design: a 24-pin FPC supporting OV2640, OV3660 and OV5640 sensors, with a separate ferrite-filtered analog supply, an autofocus supply path and power-on reset. I validated it pin-by-pin against Seeed\'s XIAO ESP32S3 reference. The same board had to carry 100 Ω Ethernet pairs, a 20 MHz camera clock and a noisy 12 V lock driver without them disturbing each other.',
     outcome: 'The board uses the JLC04161H-3313 stack-up (signal / GND / GND / signal), with the 100 Ω differential pairs (0.13 mm / 0.20 mm) sized by a 2D field solve that includes solder mask. A custom KiCad DRC rule set enforces diff-pair geometry and skew, camera clock isolation, DVP bus length and via limits, power-rail widths and JLC fab limits, with net classes assigned by name patterns. The pre-fabrication review caught a sensor core-voltage error, an LDO sourcing mistake, missing SCCB pull-ups and an antenna-keepout gap on the inner planes.',
@@ -268,11 +268,12 @@ export const allProjects: Project[] = [
   },
   {
     slug: 'esp32c6-ethernet-node',
-    title: 'ESP32-C6 + W5500 Ethernet Node — Freelance Board Design',
-    category: 'Freelance · Client project',
+    group: 'independent',
+    title: 'ESP32-C6 + W5500 Ethernet Node',
+    category: 'IoT · Ethernet hardware',
     chip: 'ESP32-C6 + W5500',
-    summary: 'A compact ESP32-C6 node with hardwired TCP/IP Ethernet (WIZnet W5500 over SPI), native USB-C, I²C and a protected dual 5 V input — designed for a freelance client with every connector on one board edge.',
-    tags: ['ESP32-C6', 'W5500 Ethernet', 'USB-C', 'KiCad', 'Freelance'],
+    summary: 'A compact ESP32-C6 node with hardwired TCP/IP Ethernet (WIZnet W5500 over SPI), native USB-C, I²C and a protected dual 5 V input — designed with every connector on one board edge.',
+    tags: ['ESP32-C6', 'W5500 Ethernet', 'USB-C', 'KiCad'],
     href: p('esp32c6-ethernet-node'),
     image: '/images/projects/esp32c6-ethernet-node/diagram.svg',
     images: ['/images/projects/esp32c6-ethernet-node/diagram.svg'],
@@ -283,8 +284,8 @@ export const allProjects: Project[] = [
       { label: 'Interfaces', value: 'Native USB (flash + JTAG), JST I²C, UART header, 2 keys, 2 LEDs' },
       { label: 'Layout rules', value: '100 Ω Ethernet / 90 Ω USB differential pairs, antenna on the edge opposite the connectors' },
     ],
-    role: 'Freelance hardware designer: requirements, architecture, component selection, design notes, hierarchical KiCad schematic, BOM and PCB layout.',
-    overview: 'A client needed a small networked node: an ESP32-C6-WROOM-1 module with wired Ethernet, USB-C, an I²C expansion connector, two user keys, two LEDs and a programming header, with all connectors lined up on one edge at USB-C height. I chose the WIZnet W5500 hardwired TCP/IP controller on the C6\'s IO_MUX SPI pins, so the TCP/IP stack and PHY sit in hardware and the SPI bus runs fast, and wrote a full design-notes document with pin map, power budget and schematic/layout review checklists before capturing the schematic in KiCad.',
+    role: 'Hardware designer: requirements, architecture, component selection, design notes, hierarchical KiCad schematic, BOM and PCB layout.',
+    overview: 'A small networked node: an ESP32-C6-WROOM-1 module with wired Ethernet, USB-C, an I²C expansion connector, two user keys, two LEDs and a programming header, with all connectors lined up on one edge at USB-C height. I chose the WIZnet W5500 hardwired TCP/IP controller on the C6\'s IO_MUX SPI pins, so the TCP/IP stack and PHY sit in hardware and the SPI bus runs fast, and wrote a full design-notes document with pin map, power budget and schematic/layout review checklists before capturing the schematic in KiCad.',
     challenge: 'Fitting a Wi-Fi module and a 10/100 Ethernet front end on one small board: keeping the module antenna clear of the RJ45, USB-C and terminal block, honouring the C6 strapping pins (IO8, IO9, IO15) and their 3 ms boot timing, copying the W5500 MDI termination and crystal network exactly, and sizing a 3.3 V rail for Wi-Fi TX peaks plus 100M Ethernet from two protected 5 V inputs.',
     outcome: 'The hierarchical schematic (MCU, Ethernet, power sheets) and BOM were released in November 2026, built on the WIZnet reference design and Espressif\'s hardware guidelines; PCB layout is in progress against a written impedance and placement checklist.',
     lessons: [
@@ -295,8 +296,9 @@ export const allProjects: Project[] = [
   },
   {
     slug: 'climate-control',
+    group: 'independent',
     title: 'ESP32 7-Relay Climate Controller — Mains Board with RS485 & Front Panel',
-    category: 'Partnership product · Hardware owner',
+    category: 'Climate control · Mains hardware',
     chip: 'ESP32-WROOM-32',
     summary: 'A 2-layer ESP32 controller that runs from 230 VAC, switches seven 10 A mains loads, reads an NTC sensor, talks RS485 and carries a breakaway OLED + 5-way joystick front panel — designed end-to-end in KiCad for local fabrication and a fully local BOM.',
     tags: ['ESP32', 'Mains / 230 VAC', 'Relays', 'RS485', 'KiCad', 'DFM', 'End-to-end'],
@@ -312,8 +314,8 @@ export const allProjects: Project[] = [
       { label: 'PCB', value: '2-layer FR4, 1.6 mm, 1 oz, 122 × 88 mm, 117 parts, mouse-bite panel' },
       { label: 'Tools', value: 'KiCad, custom DRC rules, project-local libraries and 3D models' },
     ],
-    role: 'Hardware owner in a two-person partnership: took the board from idea to a production-ready product — architecture, schematic, layout, PCB rules for the fab, mains-safety spacing, BOM sourcing against local stock and the production package.',
-    overview: 'A climate-control product I am building with a partner, where I own the whole hardware side. An ESP32-WROOM-32 drives seven 10 A relays that switch 230 VAC loads, reads a 10 k NTC temperature sensor through a 1 % divider, and talks to other equipment over RS485. The board takes mains directly — a fused input feeds an HLK-20M05 module (5 V / 4 A) for the relay coils, and an AMS1117 makes 3.3 V for the logic. An OLED and a 5-way joystick sit on a breakaway front-panel section that connects back by cable, and the joystick uses a resistor ladder so all five directions share one ADC pin.',
+    role: 'Hardware owner: took the board from idea to a production-ready product — architecture, schematic, layout, PCB rules for the fab, mains-safety spacing, BOM sourcing against local stock and the production package.',
+    overview: 'A climate-control product where I own the whole hardware side. An ESP32-WROOM-32 drives seven 10 A relays that switch 230 VAC loads, reads a 10 k NTC temperature sensor through a 1 % divider, and talks to other equipment over RS485. The board takes mains directly — a fused input feeds an HLK-20M05 module (5 V / 4 A) for the relay coils, and an AMS1117 makes 3.3 V for the logic. An OLED and a 5-way joystick sit on a breakaway front-panel section that connects back by cable, and the joystick uses a resistor ladder so all five directions share one ADC pin.',
     challenge: 'Mains and low-voltage circuits share one 2-layer board, so the layout had to keep 230 VAC away from the logic while still fitting a local fab\'s limits (0.2 mm track/space, 0.3 mm drill). The parts list also had to be buildable from stock in Egypt, where several original parts were unavailable.',
     outcome: 'I wrote the fab rules into KiCad: board limits, mains and power net classes assigned by name pattern, and a custom rule file for mains-to-low-voltage clearance, relay track widths and mains via sizes — and removed a creepage check that froze DRC on the full ground pour. A schematic review fixed an unpowered sensor divider, RS485 protection diodes tied to an unconnected earth net, and footprint and part-number mismatches. I re-sourced the BOM against local stock (≈ 925 EGP per board without the MCU module), swapping out-of-stock protection parts for in-stock equivalents, and packed the project with local libraries and corrected 3D models.',
     lessons: [
@@ -324,6 +326,7 @@ export const allProjects: Project[] = [
   },
   {
     slug: 'hw-inventor',
+    group: 'independent',
     title: 'Industrial IoT Controller & Hardware Development Platform',
     category: 'NTI graduation project',
     chip: 'STM32F407 + ESP32-S3',
@@ -358,6 +361,7 @@ export const allProjects: Project[] = [
   },
   {
     slug: 'smart-wifi-switch',
+    group: 'independent',
     title: 'Smart Wi-Fi Switch — ESP8266 IoT Relay',
     category: 'Own product',
     chip: 'ESP8266',
